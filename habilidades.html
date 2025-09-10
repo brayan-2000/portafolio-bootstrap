@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Habilidades · Portafolio</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome para íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts - Orbitron (fuente gaming) -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Estilos personalizados -->
+  <style>
+    :root {
+      --neon-green: #39ff14;
+      --neon-green-dark: #2bd410;
+      --neon-cyan: #00ffff;
+      --neon-blue: #4d4dff;
+      --neon-pink: #ff00ff;
+      --neon-purple: #a855f7;
+      --neon-orange: #ff5e00;
+      --bg-dark: #0a0a0a;
+      --bg-darker: #000000;
+      --text-light: #e6e6e6;
+      --card-bg: #111111;
+      --card-border: #222222;
+    }
+    
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--text-light);
+      overflow-x: hidden;
+      background-color: var(--bg-darker);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(18, 49, 11, 0.13) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(18, 49, 11, 0.13) 0%, transparent 25%);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    h1, h2, h3, h4, h5, h6, .navbar-brand, .btn {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* Navbar */
+    .navbar {
+      padding: 1.2rem 0;
+      transition: all 0.3s ease;
+      background-color: rgba(10, 10, 10, 0.9) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+    }
+    
+    .navbar-brand {
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--neon-green) !important;
+      text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+    }
+    
+    .nav-link {
+      font-weight: 600;
+      margin: 0 0.5rem;
+      position: relative;
+      color: var(--text-light) !important;
+      letter-spacing: 1px;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .nav-link.active {
+      color: var(--neon-green) !important;
+      text-shadow: 0 0 5px var(--neon-green);
+    }
+    
+    /* Main content */
+    main {
+      flex: 1;
+    }
+    
+    h1 {
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: var(--neon-green);
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+    
+    h1::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -15px;
+      width: 80px;
+      height: 4px;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+    }
+    
+    h2 {
+      color: var(--neon-green);
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--neon-green);
+      padding-bottom: 0.5rem;
+      text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
+    }
+    
+    h5 {
+      color: var(--neon-cyan);
+      margin-bottom: 1rem;
+    }
+    
+    /* Badges */
+    .badge {
+      background: linear-gradient(145deg, #1a1a1a, #222222);
+      border: 1px solid var(--neon-green);
+      color: var(--neon-green) !important;
+      font-weight: 600;
+      padding: 0.5rem 0.8rem;
+      margin: 0 0.5rem 0.5rem 0;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    
+    .badge:hover {
+      background: var(--neon-green);
+      color: black !important;
+      transform: translateY(-2px);
+      box-shadow: 0 0 10px var(--neon-green);
+    }
+    
+    /* Progress bars - Estilo mejorado */
+    .skill-container {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    
+    .skill-name {
+      font-weight: 600;
+      color: var(--neon-green);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .skill-percentage {
+      font-weight: 700;
+      color: var(--neon-cyan);
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    .progress {
+      background: linear-gradient(145deg, #0c0c0c, #111111);
+      border: 1px solid var(--card-border);
+      height: 25px;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+      color: black;
+      font-weight: 700;
+      text-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      position: relative;
+      overflow: visible;
+      transition: width 1.5s ease-in-out;
+    }
+    
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      animation: shine 2s infinite;
+    }
+    
+    @keyframes shine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    .progress-bar.neon-blue {
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+    }
+    
+    .progress-bar.neon-pink {
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+    }
+    
+    .progress-bar.neon-orange {
+      background: linear-gradient(90deg, var(--neon-orange), #ff9d00);
+    }
+    
+    .progress-bar.neon-purple {
+      background: linear-gradient(90deg, var(--neon-purple), #d946ef);
+    }
+    
+    /* Cards */
+    .skill-card {
+      background: linear-gradient(145deg, #0c0c0c, #111111);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+    
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(57, 255, 20, 0.2);
+      border-color: var(--neon-green);
+    }
+    
+    .text-muted {
+      color: #9ca3af !important;
+      font-size: 0.9rem;
+    }
+    
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      background-color: var(--bg-darker);
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(57, 255, 20, 0.2);
+    }
+    
+    /* Animaciones */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+      
+      .progress {
+        height: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (habilidades activo) -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">BRAYAN.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobremi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="experienciacademica.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link active" href="habilidades.html">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="container py-5">
+    <h1 class="mb-4">HABILIDADES</h1>
+
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="skill-card fade-in">
+          <h2>TECNOLOGÍAS & LENGUAJES</h2>
+          
+          <div class="mb-4">
+            <h5>BASES DE DATOS</h5>
+            <div class="mb-2">
+              <span class="badge">Transact-SQL</span>
+              <span class="badge">SQL Server</span>
+              <span class="badge">MySQL</span>
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <h5>LENGUAJES DE PROGRAMACIÓN</h5>
+            <div class="mb-2">
+              <span class="badge">Java</span>
+              <span class="badge">C#</span>
+              <span class="badge">PHP</span>
+              <span class="badge">Python</span>
+              <span class="badge">JavaScript</span>
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <h5>DESARROLLO WEB</h5>
+            <div class="mb-2">
+              <span class="badge">HTML5</span>
+              <span class="badge">CSS3</span>
+              <span class="badge">Bootstrap</span>
+              <span class="badge">Tailwind</span>
+            </div>
+          </div>
+          
+          <div>
+            <h5>FRAMEWORKS & HERRAMIENTAS</h5>
+            <div class="mb-2">
+              <span class="badge">React</span>
+              <span class="badge">Node.js</span>
+              <span class="badge">Flutter</span>
+              <span class="badge">Kotlin</span>
+              <span class="badge">Android</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-6">
+        <div class="skill-card fade-in">
+          <h2>NIVELES DE HABILIDAD</h2>
+          
+          <div class="skill-container">
+            <div class="skill-header">
+              <span class="skill-name">SQL</span>
+              <span class="skill-percentage">50%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar" style="width: 50%">50%</div>
+            </div>
+          </div>
+          
+          <div class="skill-container">
+            <div class="skill-header">
+              <span class="skill-name">Power BI / Reportes</span>
+              <span class="skill-percentage">30%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar neon-blue" style="width: 30%">30%</div>
+            </div>
+          </div>
+          
+          <div class="skill-container">
+            <div class="skill-header">
+              <span class="skill-name">JavaScript</span>
+              <span class="skill-percentage">75%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar neon-pink" style="width: 75%">75%</div>
+            </div>
+          </div>
+          
+          <div class="skill-container">
+            <div class="skill-header">
+              <span class="skill-name">React / Bootstrap</span>
+              <span class="skill-percentage">55%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar neon-orange" style="width: 55%">55%</div>
+            </div>
+          </div>
+          
+          <div class="skill-container">
+            <div class="skill-header">
+              <span class="skill-name">Python</span>
+              <span class="skill-percentage">70%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar neon-purple" style="width: 70%">70%</div>
+            </div>
+          </div>
+          
+          <p class="text-muted mt-3">Basado en las competencias listadas en el CV.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-white">
+    <div class="container">
+      <p class="mb-0">&copy; 2025 BRAYAN. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Script para animar las barras de progreso -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animar barras de progreso al cargar la página
+      const progressBars = document.querySelectorAll('.progress-bar');
+      
+      progressBars.forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0';
+        
+        setTimeout(() => {
+          bar.style.width = width;
+        }, 300);
+      });
+      
+      // Animación de elementos al hacer scroll
+      const fadeElements = document.querySelectorAll('.fade-in');
+      
+      const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      fadeElements.forEach(element => {
+        element.style.opacity = 0;
+        element.style.transform = 'translateY(20px)';
+        element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        fadeObserver.observe(element);
+      });
+    });
+  </script>
+</body>
+</html>

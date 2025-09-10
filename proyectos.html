@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proyectos · Portafolio</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome para íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts - Orbitron (fuente gaming) -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Estilos personalizados -->
+  <style>
+    :root {
+      --neon-green: #39ff14;
+      --neon-green-dark: #2bd410;
+      --neon-cyan: #00ffff;
+      --neon-blue: #4d4dff;
+      --neon-pink: #ff00ff;
+      --bg-dark: #0a0a0a;
+      --bg-darker: #000000;
+      --text-light: #e6e6e6;
+      --card-bg: #111111;
+      --card-border: #222222;
+    }
+    
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--text-light);
+      overflow-x: hidden;
+      background-color: var(--bg-darker);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(18, 49, 11, 0.13) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(18, 49, 11, 0.13) 0%, transparent 25%);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    h1, h2, h3, h4, h5, h6, .navbar-brand, .btn {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* Navbar */
+    .navbar {
+      padding: 1.2rem 0;
+      transition: all 0.3s ease;
+      background-color: rgba(10, 10, 10, 0.9) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+    }
+    
+    .navbar-brand {
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--neon-green) !important;
+      text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+    }
+    
+    .nav-link {
+      font-weight: 600;
+      margin: 0 0.5rem;
+      position: relative;
+      color: var(--text-light) !important;
+      letter-spacing: 1px;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .nav-link.active {
+      color: var(--neon-green) !important;
+      text-shadow: 0 0 5px var(--neon-green);
+    }
+    
+    /* Main content */
+    main {
+      flex: 1;
+    }
+    
+    h1 {
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: var(--neon-green);
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+    
+    h1::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -15px;
+      width: 80px;
+      height: 4px;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+    }
+    
+    /* Cards */
+    .card {
+      background: linear-gradient(145deg, #0c0c0c, #111111);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(57, 255, 20, 0.2);
+      border-color: var(--neon-green);
+    }
+    
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+      transition: all 0.5s ease;
+      filter: grayscale(30%);
+    }
+    
+    .card:hover .card-img-top {
+      transform: scale(1.05);
+      filter: grayscale(0%);
+    }
+    
+    .card-title {
+      color: var(--neon-green);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    .card-text {
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+    
+    .btn-primary {
+      background: transparent;
+      border: 2px solid var(--neon-green);
+      color: var(--neon-green);
+      padding: 0.5rem 1rem;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      text-shadow: 0 0 5px var(--neon-green);
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--neon-green);
+      transition: all 0.4s ease;
+      z-index: -1;
+    }
+    
+    .btn-primary:hover::before {
+      left: 0;
+    }
+    
+    .btn-primary:hover {
+      color: black;
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px var(--neon-green);
+      text-shadow: none;
+    }
+    
+    .btn-outline-secondary {
+      background: transparent;
+      border: 2px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 0.5rem 1rem;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      text-shadow: 0 0 5px var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+    }
+    
+    .btn-outline-secondary:hover {
+      background: var(--neon-cyan);
+      color: black;
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px var(--neon-cyan);
+      text-shadow: none;
+    }
+    
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      background-color: var(--bg-darker);
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(57, 255, 20, 0.2);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (proyectos activo) -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Brayan.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobremi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="experienciacademica.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link active" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="habilidades.html">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="container py-5">
+    <h1 class="mb-4">Proyectos</h1>
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card h-100">
+          <img src="img/software.png" class="card-img-top" alt="Proyecto 1">
+          <div class="card-body">
+            <h5 class="card-title">Diseño de software</h5>
+            <p class="card-text">En esta parte tuvimos que diseñar un software que era para una academia</p>
+            <a href="#" class="btn btn-primary btn-sm">Demo</a>
+            <a href="#" class="btn btn-outline-secondary btn-sm">Código</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card h-100">
+          <img src="img/videojuego.png" class="card-img-top" alt="Proyecto 2">
+          <div class="card-body">
+            <h5 class="card-title">Diseño de videojuegos</h5>
+            <p class="card-text">En este proyecto tuvimos que diseñar todas las propiedades en Unity</p>
+            <a href="#" class="btn btn-primary btn-sm">Demo</a>
+            <a href="#" class="btn btn-outline-secondary btn-sm">Código</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card h-100">
+          <img src="img/proyecto1.png" class="card-img-top" alt="Proyecto 3">
+          <div class="card-body">
+            <h5 class="card-title">Diseño de página web</h5>
+            <p class="card-text">En este proyecto tuvimos que diseñar la parte de código en HTML y CSS</p>
+            <a href="#" class="btn btn-primary btn-sm">Demo</a>
+            <a href="#" class="btn btn-outline-secondary btn-sm">Código</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-white">
+    <div class="container">
+      <p class="mb-0">&copy; 2025 Brayan. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

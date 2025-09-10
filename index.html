@@ -1,0 +1,1092 @@
+<<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brayan · Desarrollador de Software</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-green: #39ff14;
+      --neon-green-dark: #2bd410;
+      --neon-cyan: #00ffff;
+      --neon-blue: #4d4dff;
+      --neon-pink: #ff00ff;
+      --bg-dark: #0a0a0a;
+      --bg-darker: #000000;
+      --text-light: #e6e6e6;
+      --card-bg: #111111;
+      --card-border: #222222;
+    }
+    
+    /* === ANIMACIÓN DE APERTURA === */
+    #splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-darker);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 1.2s ease-out;
+    }
+    
+    #splash-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .splash-content {
+      text-align: center;
+    }
+    
+    .splash-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 5rem;
+      font-weight: 800;
+      color: transparent;
+      background-image: linear-gradient(45deg, var(--neon-green), var(--neon-cyan), var(--neon-blue), var(--neon-pink));
+      background-size: 300% 300%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      animation: gradientShift 3s ease infinite, typing 2s steps(6) forwards, blink 0.7s infinite;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 4px solid var(--neon-green);
+      margin: 0 auto;
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+      letter-spacing: 4px;
+    }
+    
+    .splash-subtitle {
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--text-light);
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 2s forwards;
+      letter-spacing: 2px;
+    }
+    
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 380px }
+    }
+    
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50% }
+      50% { background-position: 100% 50% }
+      100% { background-position: 0% 50% }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* === FIN ANIMACIÓN DE APERTURA === */
+    
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--text-light);
+      overflow-x: hidden;
+      background-color: var(--bg-darker);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(18, 49, 11, 0.13) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(18, 49, 11, 0.13) 0%, transparent 25%);
+      line-height: 1.6;
+    }
+    
+    /* ... (el resto de tu CSS existente) ... */
+  </style>
+</head>
+<body>
+
+  <!-- === ANIMACIÓN DE APERTURA - Colocar esto al principio del body === -->
+  <div id="splash-screen">
+    <div class="splash-content">
+      <h1 class="splash-name">Brayan</h1>
+      <p class="splash-subtitle">Desarrollador de Software</p>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Brayan</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobremi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="experienciacademica.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="habilidades.html">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ... (el resto de tu HTML) ... -->
+
+  <!-- Bootstrap JS + tu JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Ocultar la animación de apertura después de 3 segundos
+      setTimeout(function() {
+        document.getElementById('splash-screen').classList.add('hidden');
+        
+        // Después de la transición, eliminar completamente el splash screen
+        setTimeout(function() {
+          document.getElementById('splash-screen').style.display = 'none';
+        }, 800);
+      }, 3000);
+      
+      // Animación de contadores
+      const counters = document.querySelectorAll('.counter h2');
+      const speed = 200;
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            counters.forEach(counter => {
+              const target = +counter.getAttribute('data-count');
+              const count = +counter.innerText;
+              const increment = target / speed;
+              
+              if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(() => updateCounter(counter, target, increment), 1);
+              } else {
+                counter.innerText = target;
+              }
+            });
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      observer.observe(document.getElementById('statsSection'));
+      
+      function updateCounter(counter, target, increment) {
+        const count = +counter.innerText;
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(() => updateCounter(counter, target, increment), 1);
+        } else {
+          counter.innerText = target;
+        }
+      }
+      
+      // Animación de elementos al hacer scroll
+      const fadeElements = document.querySelectorAll('.fade-in');
+      
+      const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animated');
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      fadeElements.forEach(element => {
+        fadeObserver.observe(element);
+      });
+      
+      // Animación inicial para elementos con clase "animated"
+      document.querySelectorAll('.animated').forEach(el => {
+        el.style.opacity = 0;
+      });
+      
+      setTimeout(() => {
+        document.querySelectorAll('.animated').forEach(el => {
+          el.style.opacity = 1;
+        });
+      }, 100);
+    });
+  </script>
+</body>
+</html>!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brayan · Desarrollador de Software</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-green: #39ff14;
+      --neon-green-dark: #2bd410;
+      --neon-cyan: #00ffff;
+      --neon-blue: #4d4dff;
+      --neon-pink: #ff00ff;
+      --bg-dark: #0a0a0a;
+      --bg-darker: #000000;
+      --text-light: #e6e6e6;
+      --card-bg: #111111;
+      --card-border: #222222;
+    }
+    
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--text-light);
+      overflow-x: hidden;
+      background-color: var(--bg-darker);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(18, 49, 11, 0.13) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(18, 49, 11, 0.13) 0%, transparent 25%);
+      line-height: 1.6;
+    }
+    
+    h1, h2, h3, h4, h5, h6, .navbar-brand, .hero-title, .section-title, .stat-number, .btn {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* Navbar */
+    .navbar {
+      padding: 1.2rem 0;
+      transition: all 0.3s ease;
+      background-color: rgba(10, 10, 10, 0.9) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+    }
+    
+    .navbar-brand {
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--neon-green) !important;
+      text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+    }
+    
+    .nav-link {
+      font-weight: 600;
+      margin: 0 0.5rem;
+      position: relative;
+      color: var(--text-light) !important;
+      letter-spacing: 1px;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .profile-img {
+      width: 240px;
+      height: 240px;
+      object-fit: cover;
+      border: 3px solid var(--neon-green);
+      box-shadow: 0 0 20px var(--neon-green);
+      transition: all 0.3s ease;
+      border-radius: 5px;
+      z-index: 2;
+      position: relative;
+    }
+    
+    .profile-img-container {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .profile-img-container::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--neon-green);
+      border-radius: 8px;
+      top: 10px;
+      left: 10px;
+      z-index: 1;
+      transition: all 0.3s ease;
+      opacity: 0.7;
+      box-shadow: 0 0 15px var(--neon-green);
+    }
+    
+    .profile-img-container:hover::after {
+      top: 15px;
+      left: 15px;
+      opacity: 1;
+    }
+    
+    .profile-img:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 0 30px var(--neon-green);
+    }
+    
+    .hero-title {
+      font-weight: 800;
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+    }
+    
+    .gradient-text {
+      color: var(--neon-green);
+      text-shadow: 0 0 10px var(--neon-green);
+      position: relative;
+      display: inline-block;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.3rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      font-weight: 500;
+    }
+    
+    .btn-primary {
+      background: transparent;
+      border: 2px solid var(--neon-green);
+      color: var(--neon-green);
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      text-shadow: 0 0 5px var(--neon-green);
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+      letter-spacing: 2px;
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--neon-green);
+      transition: all 0.4s ease;
+      z-index: -1;
+    }
+    
+    .btn-primary:hover::before {
+      left: 0;
+    }
+    
+    .btn-primary:hover {
+      color: black;
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px var(--neon-green);
+      text-shadow: none;
+    }
+    
+    .btn-outline-primary {
+      background: transparent;
+      border: 2px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      text-shadow: 0 0 5px var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+      letter-spacing: 2px;
+    }
+    
+    .btn-outline-primary:hover {
+      background: var(--neon-cyan);
+      color: black;
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px var(--neon-cyan);
+      text-shadow: none;
+    }
+    
+    /* Stats Section */
+    .stats-section {
+      padding: 5rem 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      position: relative;
+      border-top: 1px solid rgba(57, 255, 20, 0.2);
+      border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+    }
+    
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--neon-green);
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 10px var(--neon-green);
+    }
+    
+    .stat-label {
+      font-size: 1rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+    
+    /* Projects Section */
+    .section-title {
+      font-weight: 800;
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+      color: var(--neon-green);
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -15px;
+      width: 80px;
+      height: 4px;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+    }
+    
+    .project-card {
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+      height: 100%;
+      background: linear-gradient(145deg, #0c0c0c, #111111);
+      position: relative;
+    }
+    
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .project-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(57, 255, 20, 0.2);
+      border-color: var(--neon-green);
+    }
+    
+    .project-img {
+      height: 220px;
+      object-fit: cover;
+      transition: all 0.5s ease;
+      filter: grayscale(30%);
+    }
+    
+    .project-card:hover .project-img {
+      transform: scale(1.05);
+      filter: grayscale(0%);
+    }
+    
+    .project-title {
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+      color: var(--neon-green);
+    }
+    
+    .project-description {
+      color: var(--text-light);
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+    
+    /* Cards de navegación */
+    .nav-card {
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+      height: 100%;
+      background: linear-gradient(145deg, #0c0c0c, #111111);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .nav-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .nav-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(57, 255, 20, 0.2);
+      border-color: var(--neon-green);
+    }
+    
+    .nav-card i {
+      font-size: 2.8rem;
+      color: var(--neon-green);
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+    }
+    
+    .nav-card:hover i {
+      transform: scale(1.2);
+      text-shadow: 0 0 15px var(--neon-green);
+    }
+    
+    .nav-card-title {
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      font-size: 1.4rem;
+      color: var(--neon-green);
+    }
+    
+    .nav-card-text {
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+    
+    /* Testimonials */
+    .testimonial-card {
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 2.5rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      height: 100%;
+      background: linear-gradient(145deg, #0c0c0c, #111111);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .testimonial-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .testimonial-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(57, 255, 20, 0.2);
+      border-color: var(--neon-green);
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      position: relative;
+      font-size: 1.1rem;
+      color: var(--text-light);
+    }
+    
+    .testimonial-text::before {
+      content: '"';
+      font-size: 4rem;
+      color: var(--neon-green);
+      opacity: 0.3;
+      position: absolute;
+      top: -2rem;
+      left: -1.5rem;
+      font-family: serif;
+      text-shadow: 0 0 10px var(--neon-green);
+    }
+    
+    /* Footer */
+    footer {
+      padding: 4rem 0 2rem;
+      background-color: var(--bg-darker);
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(57, 255, 20, 0.2);
+    }
+    
+    footer::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(57, 255, 20, 0.05) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+      z-index: 0;
+    }
+    
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: transparent;
+      border: 2px solid var(--neon-green);
+      color: var(--neon-green);
+      transition: all 0.3s ease;
+      margin: 0 0.5rem;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      text-shadow: 0 0 5px var(--neon-green);
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+    }
+    
+    .social-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--neon-green);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: -1;
+    }
+    
+    .social-link:hover::before {
+      opacity: 1;
+    }
+    
+    .social-link:hover {
+      color: black;
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 0 25px var(--neon-green);
+      text-shadow: none;
+    }
+    
+    /* Animaciones */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    .fade-in {
+      opacity: 0;
+    }
+    
+    .animated {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .float-animation {
+      animation: float 5s ease-in-out infinite;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+      
+      .stat-number {
+        font-size: 2.8rem;
+      }
+      
+      .profile-img-container::after {
+        display: none;
+      }
+      
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Brayan.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobremi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="experienciacademica.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="habilidades.html">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section" id="heroSection">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 hero-content">
+          <h6 class="text-primary mb-3 animated" style="color: var(--neon-green) !important;">Hola, soy Brayan 👋</h6>
+          <h1 class="hero-title animated delay-1">Estudiante de <span class="gradient-text">Ingeniería de Sistemas</span> e Informática</h1>
+          <p class="hero-subtitle animated delay-2">
+            Apasionado por el desarrollo de software y la creación de soluciones innovadoras que resuelvan problemas reales.
+          </p>
+          <div class="d-flex flex-wrap gap-3 animated delay-3">
+            <a class="btn btn-primary" href="proyectos.html">Ver proyectos</a>
+            <a class="btn btn-outline-primary" href="contacto.html">Contáctame</a>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <div class="profile-img-container float-animation">
+            <img src="img/perfil.jpg" alt="Foto de perfil" class="profile-img animated delay-2">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="stats-section text-center" id="statsSection">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-3 col-6 mb-4 fade-in">
+          <div class="counter">
+            <h2 class="stat-number" data-count="3">0</h2>
+            <p class="stat-label">Proyectos completados</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mb-4 fade-in delay-1">
+          <div class="counter">
+            <h2 class="stat-number" data-count="2">0</h2>
+            <p class="stat-label">Tecnologías dominadas</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mb-4 fade-in delay-2">
+          <div class="counter">
+            <h2 class="stat-number" data-count="5">0</h2>
+            <p class="stat-label">Cursos realizados</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center fade-in">Proyectos Destacados</h2>
+      <div class="row g-4">
+        <div class="col-md-4 fade-in">
+          <div class="project-card">
+            <img src="https://placehold.co/600x400/111111/39ff14?text=Java+Software" class="card-img-top project-img" alt="Diseño de software en Java">
+            <div class="card-body">
+              <h5 class="project-title">Diseño de software en Java</h5>
+              <p class="project-description">Aplicación de escritorio para gestión de inventarios con interfaz intuitiva y base de datos.</p>
+              <a href="proyectos.html" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in delay-1">
+          <div class="project-card">
+            <img src="https://placehold.co/600x400/111111/39ff14?text=Videojuego" class="card-img-top project-img" alt="Desarrollo de videojuego">
+            <div class="card-body">
+              <h5 class="project-title">Desarrollo de videojuego</h5>
+              <p class="project-description">Juego 2D desarrollado con Unity, con mecánicas innovadoras y diseño de niveles.</p>
+              <a href="proyectos.html" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in delay-2">
+          <div class="project-card">
+            <img src="https://placehold.co/600x400/111111/39ff14?text=Web+Design" class="card-img-top project-img" alt="Diseño de páginas web">
+            <div class="card-body">
+              <h5 class="project-title">Diseño de páginas web</h5>
+              <p class="project-description">Portafolio web responsive con diseño moderno y optimizado para SEO.</p>
+              <a href="proyectos.html" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5 fade-in delay-3">
+        <a href="proyectos.html" class="btn btn-primary">Ver todos los proyectos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAV CARDS -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3 col-6 fade-in">
+          <div class="nav-card">
+            <i class="fas fa-user"></i>
+            <h5 class="nav-card-title">Sobre mí</h5>
+            <p class="nav-card-text">Conoce mi trayectoria y mis pasiones</p>
+            <a href="sobremi.html" class="btn btn-sm btn-outline-primary stretched-link">Explorar</a>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 fade-in delay-1">
+          <div class="nav-card">
+            <i class="fas fa-briefcase"></i>
+            <h5 class="nav-card-title">Proyectos</h5>
+            <p class="nav-card-text">Descubre mis trabajos y creaciones</p>
+            <a href="proyectos.html" class="btn btn-sm btn-outline-primary stretched-link">Explorar</a>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 fade-in delay-2">
+          <div class="nav-card">
+            <i class="fas fa-code"></i>
+            <h5 class="nav-card-title">Habilidades</h5>
+            <p class="nav-card-text">Tecnologías y herramientas que domino</p>
+            <a href="habilidades.html" class="btn btn-sm btn-outline-primary stretched-link">Explorar</a>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 fade-in delay-3">
+          <div class="nav-card">
+            <i class="fas fa-envelope"></i>
+            <h5 class="nav-card-title">Contacto</h5>
+            <p class="nav-card-text">Ponte en contacto conmigo</p>
+            <a href="contacto.html" class="btn btn-sm btn-outline-primary stretched-link">Explorar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center fade-in">Testimonios</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4 fade-in">
+          <div class="testimonial-card">
+            <div class="d-flex mb-3">
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star text-warning"></i>
+            </div>
+            <p class="testimonial-text">"Brayan desarrolló nuestro sitio web con una calidad excepcional. Muy profesional y entregó antes de lo esperado."</p>
+            <div class="d-flex align-items-center">
+              <img src="https://ui-avatars.com/api/?name=Maria+Garcia&background=0f0&color=000" alt="Maria Garcia" class="rounded-circle me-2" width="40">
+              <div>
+                <strong>Maria Garcia</strong>
+                <p class="mb-0 text-muted small">CEO, Dulce Tentación</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4 fade-in delay-1">
+          <div class="testimonial-card">
+            <div class="d-flex mb-3">
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star text-warning"></i>
+            </div>
+            <p class="testimonial-text">"El dashboard que creó Brayan ha mejorado nuestra eficiencia en un 40%. Altamente recomendado."</p>
+            <div class="d-flex align-items-center">
+              <img src="https://ui-avatars.com/api/?name=Carlos+Lopez&background=0f0&color=000" alt="Carlos Lopez" class="rounded-circle me-2" width="40">
+              <div>
+                <strong>Carlos Lopez</strong>
+                <p class="mb-0 text-muted small">Gerente, FinanzasPro</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4 fade-in delay-2">
+          <div class="testimonial-card">
+            <div class="d-flex mb-3">
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star text-warning"></i>
+              <i class="fas fa-star-half-alt text-warning"></i>
+            </div>
+            <p class="testimonial-text">"La aplicación móvil superó nuestras expectativas. Brayan entendió perfectamente nuestras necesidades."</p>
+            <div class="d-flex align-items-center">
+              <img src="https://ui-avatars.com/api/?name=Ana+Martinez&background=0f0&color=000" alt="Ana Martinez" class="rounded-circle me-2" width="40">
+              <div>
+                <strong>Ana Martinez</strong>
+                <p class="mb-0 text-muted small">Directora de Ventas, AsesorPlus</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-5">
+    <div class="container">
+      <h3 class="mb-4 fade-in">Trabajemos juntos en tu próximo proyecto</h3>
+      <p class="mb-4 fade-in delay-1">¿Tienes una idea? No dudes en contactarme</p>
+      <a href="contacto.html" class="btn btn-primary btn-lg mb-5 fade-in delay-2">Contáctame</a>
+      
+      <div class="mb-4 fade-in delay-3">
+        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+      </div>
+      <p class="mb-0 fade-in delay-4">&copy; 2025 Brayan. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS + tu JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animación de contadores
+      const counters = document.querySelectorAll('.counter h2');
+      const speed = 200;
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            counters.forEach(counter => {
+              const target = +counter.getAttribute('data-count');
+              const count = +counter.innerText;
+              const increment = target / speed;
+              
+              if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(() => updateCounter(counter, target, increment), 1);
+              } else {
+                counter.innerText = target;
+              }
+            });
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      observer.observe(document.getElementById('statsSection'));
+      
+      function updateCounter(counter, target, increment) {
+        const count = +counter.innerText;
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(() => updateCounter(counter, target, increment), 1);
+        } else {
+          counter.innerText = target;
+        }
+      }
+      
+      // Animación de elementos al hacer scroll
+      const fadeElements = document.querySelectorAll('.fade-in');
+      
+      const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animated');
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      fadeElements.forEach(element => {
+        fadeObserver.observe(element);
+      });
+      
+      // Animación inicial para elementos con clase "animated"
+      document.querySelectorAll('.animated').forEach(el => {
+        el.style.opacity = 0;
+      });
+      
+      setTimeout(() => {
+        document.querySelectorAll('.animated').forEach(el => {
+          el.style.opacity = 1;
+        });
+      }, 100);
+    });
+  </script>
+</body>
+</html>

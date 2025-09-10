@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sobre mí · Portafolio</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome para íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts - Orbitron (fuente gaming) -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Estilos personalizados -->
+  <style>
+    :root {
+      --neon-green: #39ff14;
+      --neon-green-dark: #2bd410;
+      --neon-cyan: #00ffff;
+      --neon-blue: #4d4dff;
+      --neon-pink: #ff00ff;
+      --bg-dark: #0a0a0a;
+      --bg-darker: #000000;
+      --text-light: #e6e6e6;
+      --card-bg: #111111;
+      --card-border: #222222;
+    }
+    
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--text-light);
+      overflow-x: hidden;
+      background-color: var(--bg-darker);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(18, 49, 11, 0.13) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(18, 49, 11, 0.13) 0%, transparent 25%);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    h1, h2, h3, h4, h5, h6, .navbar-brand, .btn {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* Navbar */
+    .navbar {
+      padding: 1.2rem 0;
+      transition: all 0.3s ease;
+      background-color: rgba(10, 10, 10, 0.9) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+    }
+    
+    .navbar-brand {
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--neon-green) !important;
+      text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+    }
+    
+    .nav-link {
+      font-weight: 600;
+      margin: 0 0.5rem;
+      position: relative;
+      color: var(--text-light) !important;
+      letter-spacing: 1px;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .nav-link.active {
+      color: var(--neon-green) !important;
+      text-shadow: 0 0 5px var(--neon-green);
+    }
+    
+    /* Main content */
+    main {
+      flex: 1;
+    }
+    
+    h1 {
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: var(--neon-green);
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    
+    h1::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -15px;
+      width: 80px;
+      height: 4px;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+    }
+    
+    h3 {
+      color: var(--neon-green);
+      margin-bottom: 1rem;
+    }
+    
+    .lead {
+      color: var(--neon-cyan);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+    }
+    
+    .rounded-circle {
+      border: 3px solid var(--neon-green);
+      box-shadow: 0 0 20px var(--neon-green);
+      transition: all 0.3s ease;
+    }
+    
+    .rounded-circle:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px var(--neon-green);
+    }
+    
+    .list-group-item {
+      background: linear-gradient(145deg, #0c0c0c, #111111);
+      border: 1px solid var(--card-border);
+      color: var(--text-light);
+    }
+    
+    .list-group-item strong {
+      color: var(--neon-green);
+    }
+    
+    .list-group-item a {
+      color: var(--neon-cyan);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .list-group-item a:hover {
+      color: var(--neon-green);
+      text-shadow: 0 0 5px var(--neon-green);
+    }
+    
+    .border.rounded {
+      background: linear-gradient(145deg, #0c0c0c, #111111);
+      border: 1px solid var(--card-border) !important;
+    }
+    
+    .border.rounded h6 {
+      color: var(--neon-green);
+    }
+    
+    hr {
+      border-color: var(--neon-green);
+      opacity: 0.3;
+    }
+    
+    .text-muted {
+      color: #9ca3af !important;
+    }
+    
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      background-color: var(--bg-darker);
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(57, 255, 20, 0.2);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (sobre mí activo) -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Brayan.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="sobremi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="experienciacademica.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="habilidades.html">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="container py-5">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-4 text-center">
+        <img src="img/perfil.jpg" class="rounded-circle shadow" alt="Foto" width="220" height="220">
+      </div>
+      <div class="col-md-8">
+        <h1>Sobre mí</h1>
+        <p class="lead mb-2">"Del código a la estrategia, de la teoría a la acción."</p>
+        <p>
+          Me llamo Vasquez Rojas Deyvid Brayan, tengo 19 años, soy de la carrera de Ingeniería de Sistemas e Informática.
+          Me gustan los videojuegos además de que me gustaría especializarme en ese rubro.
+        </p>
+
+        <div class="row g-3 mt-2">
+          <div class="col-sm-6">
+            <div class="list-group small">
+              <div class="list-group-item"><strong>Nombre:</strong> Vasquez Rojas Deyvid Brayan</div>
+              <div class="list-group-item"><strong>Email:</strong> <a href="mailto:75874132@continental.edu.pe">75874132@continental.edu.pe</a></div>
+              <div class="list-group-item"><strong>Portafolio:</strong> <a href="https://github.com/brayan-2000/Portafolio-web.git" target="_blank">GitHub</a></div>
+              <div class="list-group-item"><strong>Celular:</strong> (051) 947308995</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="border rounded p-3 h-100">
+              <h6 class="mb-2">Formación</h6>
+              <ul class="mb-0">
+                <li>Ing. de Sistemas e Informática – Univ. Continental (2023–Actualidad)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h3 class="h5">Experiencia reciente</h3>
+        <ul class="list-group">
+          <li class="list-group-item">
+            <strong>Analista de Inteligencia de Negocios y Analítica — Caja Huancayo</strong> (Jul 2019 – May 2024). 
+            Liderazgo de app móvil para asesores; dashboards financieros; segmentación de clientes.
+          </li>
+          <li class="list-group-item">
+            <strong>Analista de Información Crediticia — Caja Huancayo</strong> (Mar 2015 – Jun 2019). 
+            Creación del área BIA; análisis AS-IS/TO-BE; dashboards para decisiones crediticias.
+          </li>
+        </ul>
+
+        <p class="text-muted small mt-2">
+          Interés en desarrollo de videojuegos y especialización en este rubro.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-white">
+    <div class="container">
+      <p class="mb-0">&copy; 2025 Brayan. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
