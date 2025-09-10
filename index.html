@@ -1,4 +1,5 @@
-<<!DOCTYPE html>
+
+ <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -14,6 +15,7 @@
       --neon-cyan: #00ffff;
       --neon-blue: #4d4dff;
       --neon-pink: #ff00ff;
+      --neon-purple: #bf00ff;
       --bg-dark: #0a0a0a;
       --bg-darker: #000000;
       --text-light: #e6e6e6;
@@ -106,160 +108,178 @@
       line-height: 1.6;
     }
     
-    /* ... (el resto de tu CSS existente) ... */
-  </style>
-</head>
-<body>
-
-  <!-- === ANIMACIÓN DE APERTURA - Colocar esto al principio del body === -->
-  <div id="splash-screen">
-    <div class="splash-content">
-      <h1 class="splash-name">Brayan</h1>
-      <p class="splash-subtitle">Desarrollador de Software</p>
-    </div>
-  </div>
-
-  <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">Brayan</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div id="nav" class="collapse navbar-collapse">
-        <ul class="navbar-nav ms-auto align-items-center">
-          <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="sobremi.html">Sobre mí</a></li>
-          <li class="nav-item"><a class="nav-link" href="experienciacademica.html">Experiencia</a></li>
-          <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
-          <li class="nav-item"><a class="nav-link" href="habilidades.html">Habilidades</a></li>
-          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ... (el resto de tu HTML) ... -->
-
-  <!-- Bootstrap JS + tu JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Ocultar la animación de apertura después de 3 segundos
-      setTimeout(function() {
-        document.getElementById('splash-screen').classList.add('hidden');
-        
-        // Después de la transición, eliminar completamente el splash screen
-        setTimeout(function() {
-          document.getElementById('splash-screen').style.display = 'none';
-        }, 800);
-      }, 3000);
-      
-      // Animación de contadores
-      const counters = document.querySelectorAll('.counter h2');
-      const speed = 200;
-      
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            counters.forEach(counter => {
-              const target = +counter.getAttribute('data-count');
-              const count = +counter.innerText;
-              const increment = target / speed;
-              
-              if (count < target) {
-                counter.innerText = Math.ceil(count + increment);
-                setTimeout(() => updateCounter(counter, target, increment), 1);
-              } else {
-                counter.innerText = target;
-              }
-            });
-          }
-        });
-      }, { threshold: 0.5 });
-      
-      observer.observe(document.getElementById('statsSection'));
-      
-      function updateCounter(counter, target, increment) {
-        const count = +counter.innerText;
-        if (count < target) {
-          counter.innerText = Math.ceil(count + increment);
-          setTimeout(() => updateCounter(counter, target, increment), 1);
-        } else {
-          counter.innerText = target;
-        }
-      }
-      
-      // Animación de elementos al hacer scroll
-      const fadeElements = document.querySelectorAll('.fade-in');
-      
-      const fadeObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animated');
-          }
-        });
-      }, { threshold: 0.1 });
-      
-      fadeElements.forEach(element => {
-        fadeObserver.observe(element);
-      });
-      
-      // Animación inicial para elementos con clase "animated"
-      document.querySelectorAll('.animated').forEach(el => {
-        el.style.opacity = 0;
-      });
-      
-      setTimeout(() => {
-        document.querySelectorAll('.animated').forEach(el => {
-          el.style.opacity = 1;
-        });
-      }, 100);
-    });
-  </script>
-</body>
-</html>!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brayan · Desarrollador de Software</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --neon-green: #39ff14;
-      --neon-green-dark: #2bd410;
-      --neon-cyan: #00ffff;
-      --neon-blue: #4d4dff;
-      --neon-pink: #ff00ff;
-      --bg-dark: #0a0a0a;
-      --bg-darker: #000000;
-      --text-light: #e6e6e6;
-      --card-bg: #111111;
-      --card-border: #222222;
+    /* Efecto de escaneo tipo matrix */
+    .scan-effect {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+      z-index: 9998;
+      animation: scan 4s linear infinite;
+      pointer-events: none;
     }
     
-    body {
-      font-family: 'Rajdhani', sans-serif;
-      color: var(--text-light);
-      overflow-x: hidden;
-      background-color: var(--bg-darker);
-      background-image: 
-        radial-gradient(circle at 15% 50%, rgba(18, 49, 11, 0.13) 0%, transparent 25%),
-        radial-gradient(circle at 85% 30%, rgba(18, 49, 11, 0.13) 0%, transparent 25%);
-      line-height: 1.6;
+    @keyframes scan {
+      0% { top: 0; opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { top: 100vh; opacity: 0.7; }
     }
     
-    h1, h2, h3, h4, h5, h6, .navbar-brand, .hero-title, .section-title, .stat-number, .btn {
+    /* Partículas flotantes */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--neon-green);
+      border-radius: 50%;
+      box-shadow: 0 0 5px var(--neon-green), 0 0 10px var(--neon-green);
+      opacity: 0;
+    }
+    
+    /* Personajes estilo pixel art */
+    .character {
+      position: absolute;
+      z-index: 5;
+      image-rendering: pixelated;
+      transition: all 0.5s ease;
+    }
+    
+    .character-1 {
+      bottom: 50px;
+      left: 5%;
+      width: 80px;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .character-2 {
+      top: 200px;
+      right: 8%;
+      width: 70px;
+      animation: float 7s ease-in-out infinite 1s;
+    }
+    
+    .character-3 {
+      bottom: 150px;
+      right: 15%;
+      width: 60px;
+      animation: float 5s ease-in-out infinite 0.5s;
+    }
+    
+    /* Barra de vida estilo videojuego */
+    .health-bar {
+      width: 180px;
+      height: 20px;
+      background: #333;
+      border: 2px solid var(--neon-green);
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+      margin: 10px auto;
+      box-shadow: 0 0 10px var(--neon-green);
+    }
+    
+    .health-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ff0000, #ff8000, #ffff00, #80ff00, #00ff00);
+      transition: width 0.5s ease;
+    }
+    
+    .health-text {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      text-align: center;
       font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      font-size: 12px;
+      color: white;
+      text-shadow: 1px 1px 1px #000;
+      line-height: 20px;
     }
     
-    /* Navbar */
+    /* Efecto de glitch en hover */
+    .glitch-effect {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .glitch-effect:hover {
+      animation: glitch 0.3s linear;
+    }
+    
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(-2px, -2px); }
+      60% { transform: translate(2px, 2px); }
+      80% { transform: translate(2px, -2px); }
+      100% { transform: translate(0); }
+    }
+    
+    /* Botones estilo videojuego */
+    .btn-game {
+      background: transparent;
+      border: 2px solid var(--neon-green);
+      color: var(--neon-green);
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      text-shadow: 0 0 5px var(--neon-green);
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+      letter-spacing: 2px;
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+    }
+    
+    .btn-game::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--neon-green);
+      transition: all 0.4s ease;
+      z-index: -1;
+    }
+    
+    .btn-game:hover::before {
+      left: 0;
+    }
+    
+    .btn-game:hover {
+      color: black;
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px var(--neon-green);
+      text-shadow: none;
+    }
+    
+    /* Efecto 8-bit para textos */
+    .pixel-text {
+      font-family: 'Orbitron', sans-serif;
+      image-rendering: pixelated;
+      text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;
+    }
+    
+    /* Navbar con estilo gaming */
     .navbar {
       padding: 1.2rem 0;
       transition: all 0.3s ease;
@@ -273,6 +293,13 @@
       font-size: 1.8rem;
       color: var(--neon-green) !important;
       text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green); }
+      50% { text-shadow: 0 0 15px var(--neon-green), 0 0 30px var(--neon-green); }
+      100% { text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green); }
     }
     
     .nav-link {
@@ -300,7 +327,7 @@
       width: 100%;
     }
     
-    /* Hero Section */
+    /* Hero Section con efecto de juego */
     .hero-section {
       min-height: 100vh;
       display: flex;
@@ -325,6 +352,7 @@
       border-radius: 5px;
       z-index: 2;
       position: relative;
+      image-rendering: pixelated;
     }
     
     .profile-img-container {
@@ -356,6 +384,7 @@
     .profile-img:hover {
       transform: translateY(-5px) scale(1.03);
       box-shadow: 0 0 30px var(--neon-green);
+      filter: brightness(1.2) contrast(1.1);
     }
     
     .hero-title {
@@ -381,67 +410,7 @@
       font-weight: 500;
     }
     
-    .btn-primary {
-      background: transparent;
-      border: 2px solid var(--neon-green);
-      color: var(--neon-green);
-      padding: 0.8rem 2rem;
-      font-weight: 700;
-      border-radius: 4px;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-      text-shadow: 0 0 5px var(--neon-green);
-      box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
-      letter-spacing: 2px;
-    }
-    
-    .btn-primary::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: var(--neon-green);
-      transition: all 0.4s ease;
-      z-index: -1;
-    }
-    
-    .btn-primary:hover::before {
-      left: 0;
-    }
-    
-    .btn-primary:hover {
-      color: black;
-      transform: translateY(-3px);
-      box-shadow: 0 0 25px var(--neon-green);
-      text-shadow: none;
-    }
-    
-    .btn-outline-primary {
-      background: transparent;
-      border: 2px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      padding: 0.8rem 2rem;
-      font-weight: 700;
-      border-radius: 4px;
-      transition: all 0.3s ease;
-      text-shadow: 0 0 5px var(--neon-cyan);
-      box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
-      letter-spacing: 2px;
-    }
-    
-    .btn-outline-primary:hover {
-      background: var(--neon-cyan);
-      color: black;
-      transform: translateY(-3px);
-      box-shadow: 0 0 25px var(--neon-cyan);
-      text-shadow: none;
-    }
-    
-    /* Stats Section */
+    /* Stats Section con estilo de HUD */
     .stats-section {
       padding: 5rem 0;
       background-color: rgba(0, 0, 0, 0.7);
@@ -466,7 +435,7 @@
       font-weight: 600;
     }
     
-    /* Projects Section */
+    /* Projects Section con tarjetas estilo videojuego */
     .section-title {
       font-weight: 800;
       font-size: 2.8rem;
@@ -547,7 +516,7 @@
       font-size: 1.05rem;
     }
     
-    /* Cards de navegación */
+    /* Cards de navegación estilo videojuego */
     .nav-card {
       border: 1px solid var(--card-border);
       border-radius: 8px;
@@ -610,7 +579,7 @@
       font-size: 1.05rem;
     }
     
-    /* Testimonials */
+    /* Testimonials con estilo gaming */
     .testimonial-card {
       border: 1px solid var(--card-border);
       border-radius: 8px;
@@ -665,7 +634,7 @@
       text-shadow: 0 0 10px var(--neon-green);
     }
     
-    /* Footer */
+    /* Footer con estilo gaming */
     footer {
       padding: 4rem 0 2rem;
       background-color: var(--bg-darker);
@@ -783,26 +752,49 @@
       .navbar-brand {
         font-size: 1.5rem;
       }
+      
+      .character {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- Efecto de escaneo -->
+  <div class="scan-effect"></div>
+
+  <!-- Partículas flotantes -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Personajes estilo videojuego -->
+  <img src="https://placehold.co/80x80/39ff14/000000?text=🧑‍💻" class="character character-1" alt="Personaje 1">
+  <img src="https://placehold.co/70x70/00ffff/000000?text=👾" class="character character-2" alt="Personaje 2">
+  <img src="https://placehold.co/60x60/bf00ff/000000?text=🦄" class="character character-3" alt="Personaje 3">
+
+  <!-- === ANIMACIÓN DE APERTURA - Colocar esto al principio del body === -->
+  <div id="splash-screen">
+    <div class="splash-content">
+      <h1 class="splash-name">Brayan</h1>
+      <p class="splash-subtitle">Desarrollador de Software</p>
+    </div>
+  </div>
+
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">Brayan.</a>
+      <a class="navbar-brand fw-bold glitch-effect" href="index.html">Brayan.</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div id="nav" class="collapse navbar-collapse">
         <ul class="navbar-nav ms-auto align-items-center">
-          <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="sobremi.html">Sobre mí</a></li>
-          <li class="nav-item"><a class="nav-link" href="experienciacademica.html">Experiencia</a></li>
-          <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
-          <li class="nav-item"><a class="nav-link" href="habilidades.html">Habilidades</a></li>
-          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link active glitch-effect" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link glitch-effect" href="sobremi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link glitch-effect" href="experienciacademica.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link glitch-effect" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link glitch-effect" href="habilidades.html">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link glitch-effect" href="contacto.html">Contacto</a></li>
         </ul>
       </div>
     </div>
@@ -818,9 +810,16 @@
           <p class="hero-subtitle animated delay-2">
             Apasionado por el desarrollo de software y la creación de soluciones innovadoras que resuelvan problemas reales.
           </p>
+          
+          <!-- Barra de vida estilo videojuego -->
+          <div class="health-bar mb-4 animated delay-2">
+            <div class="health-fill" style="width: 85%"></div>
+            <div class="health-text">NIVEL: 85% DESARROLLADOR</div>
+          </div>
+          
           <div class="d-flex flex-wrap gap-3 animated delay-3">
-            <a class="btn btn-primary" href="proyectos.html">Ver proyectos</a>
-            <a class="btn btn-outline-primary" href="contacto.html">Contáctame</a>
+            <a class="btn btn-game" href="proyectos.html">Ver proyectos</a>
+            <a class="btn btn-game" href="contacto.html">Contáctame</a>
           </div>
         </div>
         <div class="col-lg-6 text-center">
@@ -869,7 +868,7 @@
             <div class="card-body">
               <h5 class="project-title">Diseño de software en Java</h5>
               <p class="project-description">Aplicación de escritorio para gestión de inventarios con interfaz intuitiva y base de datos.</p>
-              <a href="proyectos.html" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+              <a href="proyectos.html" class="btn btn-sm btn-game">Ver detalles</a>
             </div>
           </div>
         </div>
@@ -879,7 +878,7 @@
             <div class="card-body">
               <h5 class="project-title">Desarrollo de videojuego</h5>
               <p class="project-description">Juego 2D desarrollado con Unity, con mecánicas innovadoras y diseño de niveles.</p>
-              <a href="proyectos.html" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+              <a href="proyectos.html" class="btn btn-sm btn-game">Ver detalles</a>
             </div>
           </div>
         </div>
@@ -889,13 +888,13 @@
             <div class="card-body">
               <h5 class="project-title">Diseño de páginas web</h5>
               <p class="project-description">Portafolio web responsive con diseño moderno y optimizado para SEO.</p>
-              <a href="proyectos.html" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+              <a href="proyectos.html" class="btn btn-sm btn-game">Ver detalles</a>
             </div>
           </div>
         </div>
       </div>
       <div class="text-center mt-5 fade-in delay-3">
-        <a href="proyectos.html" class="btn btn-primary">Ver todos los proyectos</a>
+        <a href="proyectos.html" class="btn btn-game">Ver todos los proyectos</a>
       </div>
     </div>
   </section>
@@ -909,7 +908,7 @@
             <i class="fas fa-user"></i>
             <h5 class="nav-card-title">Sobre mí</h5>
             <p class="nav-card-text">Conoce mi trayectoria y mis pasiones</p>
-            <a href="sobremi.html" class="btn btn-sm btn-outline-primary stretched-link">Explorar</a>
+            <a href="sobremi.html" class="btn btn-sm btn-game stretched-link">Explorar</a>
           </div>
         </div>
         <div class="col-md-3 col-6 fade-in delay-1">
@@ -917,7 +916,7 @@
             <i class="fas fa-briefcase"></i>
             <h5 class="nav-card-title">Proyectos</h5>
             <p class="nav-card-text">Descubre mis trabajos y creaciones</p>
-            <a href="proyectos.html" class="btn btn-sm btn-outline-primary stretched-link">Explorar</a>
+            <a href="proyectos.html" class="btn btn-sm btn-game stretched-link">Explorar</a>
           </div>
         </div>
         <div class="col-md-3 col-6 fade-in delay-2">
@@ -925,7 +924,7 @@
             <i class="fas fa-code"></i>
             <h5 class="nav-card-title">Habilidades</h5>
             <p class="nav-card-text">Tecnologías y herramientas que domino</p>
-            <a href="habilidades.html" class="btn btn-sm btn-outline-primary stretched-link">Explorar</a>
+            <a href="habilidades.html" class="btn btn-sm btn-game stretched-link">Explorar</a>
           </div>
         </div>
         <div class="col-md-3 col-6 fade-in delay-3">
@@ -933,7 +932,7 @@
             <i class="fas fa-envelope"></i>
             <h5 class="nav-card-title">Contacto</h5>
             <p class="nav-card-text">Ponte en contacto conmigo</p>
-            <a href="contacto.html" class="btn btn-sm btn-outline-primary stretched-link">Explorar</a>
+            <a href="contacto.html" class="btn btn-sm btn-game stretched-link">Explorar</a>
           </div>
         </div>
       </div>
@@ -1011,7 +1010,7 @@
     <div class="container">
       <h3 class="mb-4 fade-in">Trabajemos juntos en tu próximo proyecto</h3>
       <p class="mb-4 fade-in delay-1">¿Tienes una idea? No dudes en contactarme</p>
-      <a href="contacto.html" class="btn btn-primary btn-lg mb-5 fade-in delay-2">Contáctame</a>
+      <a href="contacto.html" class="btn btn-game btn-lg mb-5 fade-in delay-2">Contáctame</a>
       
       <div class="mb-4 fade-in delay-3">
         <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
@@ -1026,6 +1025,69 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
+      // Ocultar la animación de apertura después de 3 segundos
+      setTimeout(function() {
+        document.getElementById('splash-screen').classList.add('hidden');
+        
+        // Después de la transición, eliminar completamente el splash screen
+        setTimeout(function() {
+          document.getElementById('splash-screen').style.display = 'none';
+        }, 800);
+      }, 3000);
+      
+      // Crear partículas flotantes
+      const particlesContainer = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        createParticle(particlesContainer);
+      }
+      
+      function createParticle(container) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        const size = Math.random() * 3 + 1;
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        const delay = Math.random() * 5;
+        const duration = Math.random() * 10 + 5;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${posX}%`;
+        particle.style.top = `${posY}%`;
+        particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+        
+        container.appendChild(particle);
+      }
+      
+      // Efecto de escritura para textos
+      const typewriterElements = document.querySelectorAll('.typewriter');
+      typewriterElements.forEach(el => {
+        const text = el.textContent;
+        el.textContent = '';
+        
+        let i = 0;
+        const typeWriter = () => {
+          if (i < text.length) {
+            el.textContent += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, 100);
+          }
+        };
+        
+        // Iniciar cuando el elemento es visible
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              typeWriter();
+              observer.unobserve(el);
+            }
+          });
+        });
+        
+        observer.observe(el);
+      });
+      
       // Animación de contadores
       const counters = document.querySelectorAll('.counter h2');
       const speed = 200;
